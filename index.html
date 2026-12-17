@@ -264,7 +264,7 @@ would fan out metric "users_count". Use a metric defined on events instead.</spa
   <section id="today" class="rise d5">
     <h2>What works today</h2>
     <p class="lede">
-      One Rust binary, <b>noetaxis</b>, over SQLite and DuckDB databases, CSV, Parquet and JSON
+      The <b>noetaxis</b> command and its daemon work over SQLite and DuckDB databases, CSV, Parquet and JSON
       files, and PostgreSQL. Every source is opened read-only, and each query runs where its
       data lives.
     </p>
@@ -295,6 +295,13 @@ would fan out metric "users_count". Use a metric defined on events instead.</spa
             also runs in a read-only transaction. Row limits and statement timeouts are
             <b>never silent</b>, and a password is never printed.</dd>
       </div>
+      <div class="row">
+        <dt>noetaxisd<small>the persistent host</small></dt>
+        <dd>A daemon whose workspaces, sessions and query results outlive any client. A query
+            keeps running when its client drops, a client that reconnects <b>catches up on
+            what it missed</b>, and a second device joins over TLS with a single-use token
+            and can be revoked at any time.</dd>
+      </div>
     </dl>
   </section>
 
@@ -305,12 +312,6 @@ would fan out metric "users_count". Use a metric defined on events instead.</spa
       has the plan and the status of each step.
     </p>
     <dl class="ledger">
-      <div class="row">
-        <dt>noetaxisd<small>in development</small></dt>
-        <dd>A persistent execution host: workspaces and sessions that outlive any client,
-            query results kept as artifacts, an event stream that a client replays after it
-            reconnects, and devices enrolled over TLS and revocable at any time.</dd>
-      </div>
       <div class="row">
         <dt>agents<small>planned</small></dt>
         <dd>MCP for Claude Code, Codex and other agents, so an agent's queries run through the

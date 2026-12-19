@@ -1,4 +1,4 @@
 # noetaxis.dev
 
-Landing page for [Noetaxis](https://github.com/kiyeonjeon21/noetaxis), served by GitHub Pages at https://noetaxis.dev.
-Static, single page, no build step.
+This repository is archived.
+The landing page of [Noetaxis](https://github.com/kiyeonjeon21/noetaxis) now lives in that repository, in [`site/`](https://github.com/kiyeonjeon21/noetaxis/tree/main/site), and is published at https://noetaxis.dev on every merge that changes it.
